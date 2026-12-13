@@ -1,0 +1,46 @@
+@model HabitDetailsDto
+@{ ViewData["Title"] = Model.Name; }
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Навици</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index" asp-route-categoryId="@Model.CategoryId">@Model.CategoryName</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="habit-icon" style="font-size:3rem">@Model.Icon</span>
+            <div>
+                <h2 class="mb-1">@Model.Name</h2>
+                <span class="badge" style="background:@Model.CategoryColor">@Model.CategoryName</span>
+            </div>
+        </div>
+        <p class="lead">@Model.Description</p>
+        <ul class="list-unstyled text-muted mb-0">
+            <li><strong>Честота:</strong> @(Model.Frequency == Frequency.Daily ? "Ежедневно" : "Седмично")</li>
+            <li><strong>Цел:</strong> @Model.TargetPerPeriod път/пъти на @(Model.Frequency == Frequency.Daily ? "ден" : "седмица")</li>
+            <li><strong>Добавен на:</strong> @Model.CreatedOn.ToString("dd.MM.yyyy")</li>
+        </ul>
+        <button class="btn btn-success mt-3" disabled title="Идва в Етап 2">+ Добави в моите навици</button>
+    </div>
+</div>
+
+@if (Model.Related.Any())
+{
+    <h5 class="mb-3">Още от "@Model.CategoryName"</h5>
+    <div class="row g-3">
+        @foreach (var r in Model.Related)
+        {
+            <div class="col-md-4">
+                <a class="text-decoration-none" asp-action="Details" asp-route-id="@r.Id">
+                    <div class="card habit-card border-0 shadow-sm"><div class="card-body">
+                        <span class="habit-icon">@r.Icon</span> <span class="text-dark fw-semibold ms-2">@r.Name</span>
+                    </div></div>
+                </a>
+            </div>
+        }
+    </div>
+}

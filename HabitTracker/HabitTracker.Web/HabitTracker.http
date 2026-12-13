@@ -1,0 +1,59 @@
+@host = https://localhost:7000
+@email = test@example.com
+@password = Passw0rd!
+
+### 1. Регистрация (парола: поне 6 знака, главна, малка, цифра и специален знак)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "{{email}}", "password": "{{password}}" }
+
+### 2. Вход - от отговора копирай accessToken в @token по-долу
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "{{email}}", "password": "{{password}}" }
+
+###
+@token = PASTE_ACCESS_TOKEN_HERE
+
+### 3. Добави навик от каталога (Id 1..10 от seed данните)
+POST {{host}}/api/me/habits
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "habitId": 1 }
+
+### 4. Моите навици (със серии)
+GET {{host}}/api/me/habits
+Authorization: Bearer {{token}}
+
+### 5. Отметка за днес (id = Id на моя навик от стъпка 3/4)
+POST {{host}}/api/me/habits/1/checkins
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "note": "Готово" }
+
+### 6. Отметка за минал ден
+POST {{host}}/api/me/habits/1/checkins
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "date": "2026-12-12" }
+
+### 7. Детайли и статистика
+GET {{host}}/api/me/habits/1
+Authorization: Bearer {{token}}
+
+### 8. Отмяна на последната отметка за днес
+DELETE {{host}}/api/me/habits/1/checkins
+Authorization: Bearer {{token}}
+
+### 9. Обобщение
+GET {{host}}/api/me/summary
+Authorization: Bearer {{token}}
+
+### 10. Спиране на навика
+DELETE {{host}}/api/me/habits/1
+Authorization: Bearer {{token}}
